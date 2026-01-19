@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="header">
+    <text class="title">My Contracts</text>
+    <button size="mini" type="primary" bindtap="goToAdd">Add Contract</button>
+  </view>
+
+  <view class="list">
+    <view wx:if="{{contracts.length === 0}}" class="empty-state">
+      No contracts found. Upload one to get started!
+    </view>
+    
+    <block wx:for="{{contracts}}" wx:key="index">
+      <view class="contract-item">
+        <view class="contract-icon">📄</view>
+        <view class="contract-info">
+          <text class="contract-name">{{item.filename}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

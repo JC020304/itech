@@ -1,0 +1,34 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  background: #fff;
+}
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+.list {
+  padding: 20rpx;
+}
+.contract-item {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 30rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+}
+.contract-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+.contract-name {
+  font-size: 30rpx;
+}
+.empty-state {
+  text-align: center;
+  color: #999;
+  margin-top: 100rpx;
+}

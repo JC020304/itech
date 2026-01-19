@@ -1,0 +1,57 @@
+<view class="chat-container">
+  <!-- Header -->
+  <view class="header">
+    <text class="title">AI Claims Assistant</text>
+    <button size="mini" class="nav-btn" bindtap="goToContracts">My Contracts</button>
+  </view>
+
+  <!-- Chat History -->
+  <scroll-view scroll-y="true" class="chat-history" scroll-top="{{scrollTop}}">
+    <block wx:for="{{messages}}" wx:key="index">
+      <view class="message-wrapper {{item.role}}">
+        <view class="avatar">{{item.role === 'user' ? 'Me' : 'AI'}}</view>
+        <view class="message-content">
+          <!-- Text Message -->
+          <text wx:if="{{item.type === 'text'}}">{{item.content}}</text>
+
+          <!-- Claim Result Card -->
+          <view wx:if="{{item.type === 'claim_result'}}" class="claim-card">
+            <view class="card-header">Analysis Result</view>
+            
+            <!-- Missing Info -->
+            <view wx:if="{{item.data.missing_info && item.data.missing_info.length > 0}}" class="warning-box">
+              <text class="warning-title">Missing Information:</text>
+              <block wx:for="{{item.data.missing_info}}" wx:key="*this" wx:for-item="info">
+                <text class="warning-item">• {{info}}</text>
+              </block>
+            </view>
+
+            <!-- Contracts Analysis -->
+            <block wx:for="{{item.data.contracts_analysis}}" wx:key="contract_name" wx:for-item="contract">
+              <view class="contract-result">
+                <view class="contract-name">{{contract.contract_name}}</view>
+                <view class="status {{contract.eligible ? 'eligible' : 'ineligible'}}">
+                  {{contract.eligible ? 'Eligible' : 'Not Eligible'}}
+                </view>
+                <text class="reason">{{contract.reason}}</text>
+                <text wx:if="{{contract.estimated_amount}}" class="amount">Est. Payout: {{contract.estimated_amount}}</text>
+                <text wx:if="{{contract.notes}}" class="notes">Note: {{contract.notes}}</text>
+              </view>
+            </block>
+
+            <view class="final-rec">
+              <text class="label">Recommendation:</text>
+              <text>{{item.data.final_recommendation}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- Input Area -->
+  <view class="input-area">
+    <input class="input-box" value="{{inputText}}" bindinput="onInputChange" placeholder="Describe your accident..." bindconfirm="sendMessage" />
+    <button class="send-btn" bindtap="sendMessage">Send</button>
+  </view>
+</view>

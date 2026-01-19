@@ -1,0 +1,15 @@
+<view class="container" style="padding: 20px;">
+  <view class="form-item">
+    <text class="label">Contract Name</text>
+    <input class="input" value="{{contractName}}" bindinput="onNameInput" placeholder="e.g. Accident Insurance 2023" />
+  </view>
+
+  <view class="upload-area" bindtap="chooseFile">
+    <text wx:if="{{!filePath}}">Click to Select PDF/Image</text>
+    <text wx:else>{{fileName}}</text>
+  </view>
+
+  <button class="submit-btn" type="primary" disabled="{{uploading}}" bindtap="uploadContract">
+    {{uploading ? 'Uploading...' : 'Confirm Upload'}}
+  </button>
+</view>

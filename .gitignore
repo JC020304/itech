@@ -1,0 +1,20 @@
+# Python / Backend
+__pycache__/
+*.pyc
+.env
+.venv
+venv/
+*.egg-info/
+backend/storage/
+storage/
+
+# Frontend / Node
+node_modules/
+frontend/node_modules/
+.DS_Store
+dist/
+unpackage/
+
+# IDE
+.idea/
+.vscode/
